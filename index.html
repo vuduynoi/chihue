@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <title>Mô hình 3D Tủ Rượu V39 (900×2715×400 mm)</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-3 sm:p-4">
+  <div class="max-w-6xl mx-auto space-y-3">
+    <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[var(--border)]">
+      <div>
+        <h1 class="text-base sm:text-lg font-semibold leading-tight">Mô hình 3D Tủ Rượu V39 — Nóc 17+13 • Đợt 1: 20 Lùi • Đố 15 • Ô 115 • Hộp 4 Tấm Dày 30</h1>
+        <p class="text-xs text-[var(--muted-foreground)]">Kéo chuột / vuốt để xoay 360° • Cuộn để phóng to • Cả 6 cột 115 mm (đỡ 25×13 bo R6.5, khe 65) • 8 tầng dọc (16 chai) + 2 hàng ngang (8 chai)</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-1.5 text-xs">
+        <button id="btnView34" class="px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--primary)] text-[var(--primary-foreground)] font-medium">Góc 3/4</button>
+        <button id="btnViewOuter" class="px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--secondary)]">Cột ngoài 135</button>
+        <button id="btnViewInner" class="px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--secondary)]">Hộp 4 tấm phẳng</button>
+        <button id="btnViewMid" class="px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--secondary)]">Đợt 1 (20 lùi)</button>
+      </div>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-x-5 gap-y-2 px-3 py-2 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs">
+      <label class="flex items-center gap-2 text-[var(--muted-foreground)]">
+        Cánh phải
+        <input id="angRight" type="range" min="0" max="140" value="105" class="w-24 accent-[var(--primary)]" />
+        <span id="angRightVal" class="font-mono tabular-nums text-[var(--foreground)] w-9">105°</span>
+      </label>
+      <label class="flex items-center gap-2 text-[var(--muted-foreground)]">
+        Cánh trái
+        <input id="angLeft" type="range" min="0" max="140" value="0" class="w-24 accent-[var(--primary)]" />
+        <span id="angLeftVal" class="font-mono tabular-nums text-[var(--foreground)] w-9">0°</span>
+      </label>
+      <label class="flex items-center gap-1.5 cursor-pointer select-none">
+        <input id="chkDims" type="checkbox" checked class="accent-[var(--primary)]" />
+        <span>Hiện kích thước mm</span>
+      </label>
+      <label class="flex items-center gap-1.5 cursor-pointer select-none">
+        <input id="chkWall" type="checkbox" checked class="accent-[var(--primary)]" />
+        <span>Tường sau &amp; khe trái 85</span>
+      </label>
+      <label class="flex items-center gap-1.5 cursor-pointer select-none">
+        <input id="chkLed" type="checkbox" checked class="accent-[var(--primary)]" />
+        <span>Đèn LED</span>
+      </label>
+      <label class="flex items-center gap-1.5 cursor-pointer select-none">
+        <input id="chkRebate" type="checkbox" checked class="accent-[var(--primary)]" />
+        <span>Tô màu Đợt 1 / Nóc</span>
+      </label>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-3">
+      <div class="lg:col-span-8 rounded-lg bg-[var(--card)] border border-[var(--border)] overflow-hidden relative">
+        <canvas id="cv" class="w-full block cursor-grab active:cursor-grabbing touch-none" style="height: 540px;"></canvas>
+        <div class="absolute bottom-2 left-2.5 text-xs text-[var(--muted-foreground)] bg-[var(--card)]/90 px-2 py-1 rounded border border-[var(--border)]">
+          Đỏ mờ trái = cách tường trái 85 mm • Cam = Nóc 17 (+13 đỡ) &amp; Đợt 1 (20 lùi sau cánh) • Hộp Whisky = 550×633×280 (4×30)
+        </div>
+      </div>
+
+      <div class="lg:col-span-4 rounded-lg bg-[var(--card)] border border-[var(--border)] p-3 space-y-2 text-xs">
+        <h2 class="font-semibold text-sm border-b border-[var(--border)] pb-1.5">Thông số kỹ thuật V39</h2>
+        <div class="space-y-1.5">
+          <div class="flex justify-between gap-2"><span class="text-[var(--muted-foreground)]">Phủ bì tủ rượu</span><span class="font-mono font-semibold">900 × 2715 × 400</span></div>
+          <div class="flex justify-between gap-2"><span class="text-[var(--muted-foreground)]">Tường sau / Mép trái</span><span class="font-mono font-semibold text-emerald-600">Sát 0 mm / Cách 85 mm</span></div>
+          <div class="flex justify-between gap-2"><span class="text-[var(--muted-foreground)]">Nóc lộ / Tấm đỡ cánh</span><span class="font-mono font-semibold text-rose-600">17 + 13 = 30 mm (lộ 17)</span></div>
+          <div class="flex justify-between gap-2"><span class="text-[var(--muted-foreground)]">Đợt 1 (lùi sau cánh)</span><span class="font-mono font-semibold text-rose-600">20 mm (sâu 369, hèm 22 phẳng)</span></div>
+          <div class="flex justify-between gap-2"><span class="text-[var(--muted-foreground)]">Treo ly / Gốm / Đợt 2/3/4</span><span class="font-mono font-semibold text-emerald-600">373 (sách 400) | 414/415</span></div>
+          <div class="flex justify-between gap-2"><span class="text-[var(--muted-foreground)]">Đố dọc / Tấm che ngang</span><span class="font-mono font-semibold text-amber-600">Đố 15 • Che sát hậu (hở kính 69)</span></div>
+          <div class="flex justify-between gap-2"><span class="text-[var(--muted-foreground)]">Cả 6 cột chai vang (115)</span><span class="font-mono">Đỡ 25×13 bo R6.5 (khe 65)</span></div>
+          <div class="flex justify-between gap-2"><span class="text-[var(--muted-foreground)]">Bước tầng (48 thanh)</span><span class="font-mono">118 (lọt 105 • hạ đáy 11 chống lăn)</span></div>
+          <div class="flex justify-between gap-2"><span class="text-[var(--muted-foreground)]">Hộp Whisky 4 tấm dày 30</span><span class="font-mono font-semibold text-emerald-600">550×633×280 (SÁT HẬU, hở kính 89)</span></div>
+          <div class="flex justify-between gap-2"><span class="text-[var(--muted-foreground)]">Khe hở hộp Whisky</span><span class="font-mono">Bên: 20 • Trên: 34 • Dưới: sát 0</span></div>
+          <div class="flex justify-between gap-2"><span class="text-[var(--muted-foreground)]">Lọt lòng hộp Whisky</span><span class="font-mono">490 × 573 × 280 (tỷ lệ 1.17)</span></div>
+          <div class="flex justify-between gap-2"><span class="text-[var(--muted-foreground)]">Cánh trên / dưới (khe 3)</span><span class="font-mono">422×421 / 2233×421 (×2)</span></div>
+          <div class="flex justify-between gap-2"><span class="text-[var(--muted-foreground)]">Kệ TV (5 ngăn kéo)</span><span class="font-mono font-semibold text-blue-600">1750 × 520 × 400 (NK1..NK5)</span></div>
+          <div class="flex justify-between gap-2"><span class="text-[var(--muted-foreground)]">Bản lề khuyên dùng</span><span class="font-mono font-semibold text-emerald-600">155° (100/520/800/1910/2160)</span></div>
+        </div>
+        <div class="pt-2 border-t border-[var(--border)] text-[var(--muted-foreground)] leading-relaxed">
+          Kéo thanh trượt cánh cửa để kiểm tra độ hở mở cánh quanh <strong>Đợt 1 dày 27 mm (lộ 7 mm)</strong> và chi tiết hộp Whisky <strong>4 tấm phẳng 508×638×280</strong>.
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script>
+const cv = document.getElementById('cv'), ctx = cv.getContext('2d');
+let state = {
+  yaw: -0.46, pitch: 0.16, zoom: 1.0, target: [410, 1357.5, 200],
+  angRight: 105 * Math.PI / 180, angLeft: 0,
+  showDims: true, showWall: true, showLed: true, highlightRebate: true,
+};
+function getThemeColors() {
+  const isLight = document.documentElement.classList.contains('light');
+  return {
+    dimBlue: isLight ? '#185cac' : '#60a5fa', dimRed: isLight ? '#c61e1e' : '#f87171',
+    dimGreen: isLight ? '#188248' : '#4ade80',
+    floor: isLight ? 'rgba(226,232,240,0.6)' : 'rgba(63,63,70,0.35)',
+    floorEdge: isLight ? 'rgba(148,163,184,0.6)' : 'rgba(113,113,122,0.5)',
+    pillBg: isLight ? 'rgba(255,255,255,0.92)' : 'rgba(24,24,27,0.92)',
+  };
+}
+function shade(rgb, f, a = 1) {
+  return `rgba(${Math.max(0,Math.min(255,Math.round(rgb[0]*f)))},${Math.max(0,Math.min(255,Math.round(rgb[1]*f)))},${Math.max(0,Math.min(255,Math.round(rgb[2]*f)))},${a})`;
+}
+let polys = [], W = 800, H = 540, baseScale = 0.16;
+function proj(x, y, z) {
+  const dx=x-state.target[0], dy=y-state.target[1], dz=z-state.target[2];
+  const cy=Math.cos(state.yaw), sy=Math.sin(state.yaw), cp=Math.cos(state.pitch), sp=Math.sin(state.pitch);
+  const rx=dx*cy-dz*sy, rz=dx*sy+dz*cy, ry=dy*cp-rz*sp, depth=dy*sp+rz*cp, s=baseScale*state.zoom;
+  return [W*0.5+rx*s, H*0.52-ry*s, depth];
+}
+function addPoly(pts3d, fill, stroke, lw=0.75, bias=0) {
+  const q=pts3d.map(p=>proj(...p)); let d=0; for(const pt of q) d+=pt[2];
+  polys.push({q, d:d/q.length+bias, fill, stroke, lw});
+}
+function addQuad(p0,p1,p2,p3,fill,stroke,lw=0.75,bias=0){ addPoly([p0,p1,p2,p3],fill,stroke,lw,bias); }
+function addBox(x,y,z,w,h,d,rgb,a=1,ec='rgba(30,24,18,0.65)',lw=0.7,bias=0){
+  const x1=x+w,y1=y+h,z1=z+d;
+  addQuad([x,y,z1],[x1,y,z1],[x1,y1,z1],[x,y1,z1],shade(rgb,1.00,a),ec,lw,bias);
+  addQuad([x1,y,z],[x,y,z],[x,y1,z],[x1,y1,z],shade(rgb,0.70,a),ec,lw,bias);
+  addQuad([x,y,z],[x,y,z1],[x,y1,z1],[x,y1,z],shade(rgb,0.80,a),ec,lw,bias);
+  addQuad([x1,y,z1],[x1,y,z],[x1,y1,z],[x1,y1,z1],shade(rgb,0.88,a),ec,lw,bias);
+  addQuad([x,y1,z1],[x1,y1,z1],[x1,y1,z],[x,y1,z],shade(rgb,1.12,a),ec,lw,bias);
+  addQuad([x,y,z],[x1,y,z],[x1,y,z1],[x,y,z1],shade(rgb,0.65,a),ec,lw,bias);
+}
+function addSlabL(x,w,z0,zStep,zFront,yOuter,yInner,yStep,rgb,ec='rgba(30,24,18,0.75)',lw=0.8,bias=0){
+  const x1=x+w;
+  addQuad([x,yOuter,z0],[x1,yOuter,z0],[x1,yInner,z0],[x,yInner,z0],shade(rgb,0.72),ec,lw,bias);
+  addQuad([x,yOuter,zFront],[x1,yOuter,zFront],[x1,yStep,zFront],[x,yStep,zFront],shade(rgb,1.00),ec,lw,bias);
+  addQuad([x,yStep,zStep],[x1,yStep,zStep],[x1,yInner,zStep],[x,yInner,zStep],shade(rgb,0.94),ec,lw,bias);
+  addQuad([x,yOuter,z0],[x1,yOuter,z0],[x1,yOuter,zFront],[x,yOuter,zFront],shade(rgb,1.08),ec,lw,bias);
+  addQuad([x,yInner,z0],[x1,yInner,z0],[x1,yInner,zStep],[x,yInner,zStep],shade(rgb,0.78),ec,lw,bias);
+  addQuad([x,yStep,zStep],[x1,yStep,zStep],[x1,yStep,zFront],[x,yStep,zFront],shade(rgb,0.85),ec,lw,bias);
+  addPoly([[x,yOuter,z0],[x,yOuter,zFront],[x,yStep,zFront],[x,yStep,zStep],[x,yInner,zStep],[x,yInner,z0]],shade(rgb,0.82),ec,lw,bias+0.5);
+  addPoly([[x1,yOuter,z0],[x1,yOuter,zFront],[x1,yStep,zFront],[x1,yStep,zStep],[x1,yInner,zStep],[x1,yInner,z0]],shade(rgb,0.90),ec,lw,bias+0.5);
+}
+function addSlabT(x,w,z0,zStep,zFront,yBot,yBotStep,yTopStep,yTop,rgb,ec='rgba(30,24,18,0.75)',lw=0.8,bias=0){
+  const x1=x+w;
+  addQuad([x,yBot,z0],[x1,yBot,z0],[x1,yTop,z0],[x,yTop,z0],shade(rgb,0.72),ec,lw,bias);
+  addQuad([x,yBotStep,zFront],[x1,yBotStep,zFront],[x1,yTopStep,zFront],[x,yTopStep,zFront],shade(rgb,1.00),ec,lw,bias);
+  addQuad([x,yBot,z0],[x1,yBot,z0],[x1,yBot,zStep],[x,yBot,zStep],shade(rgb,0.70),ec,lw,bias);
+  addQuad([x,yTop,z0],[x1,yTop,z0],[x1,yTop,zStep],[x,yTop,zStep],shade(rgb,1.08),ec,lw,bias);
+  addQuad([x,yBot,zStep],[x1,yBot,zStep],[x1,yBotStep,zStep],[x,yBotStep,zStep],shade(rgb,0.90),ec,lw,bias);
+  addQuad([x,yTopStep,zStep],[x1,yTopStep,zStep],[x1,yTop,zStep],[x,yTop,zStep],shade(rgb,0.95),ec,lw,bias);
+  addQuad([x,yBotStep,zStep],[x1,yBotStep,zStep],[x1,yBotStep,zFront],[x,yBotStep,zFront],shade(rgb,0.76),ec,lw,bias);
+  addQuad([x,yTopStep,zStep],[x1,yTopStep,zStep],[x1,yTopStep,zFront],[x,yTopStep,zFront],shade(rgb,1.04),ec,lw,bias);
+  addPoly([[x,yBot,z0],[x,yBot,zStep],[x,yBotStep,zStep],[x,yBotStep,zFront],[x,yTopStep,zFront],[x,yTopStep,zStep],[x,yTop,zStep],[x,yTop,z0]],shade(rgb,0.82),ec,lw,bias+0.5);
+  addPoly([[x1,yBot,z0],[x1,yBot,zStep],[x1,yBotStep,zStep],[x1,yBotStep,zFront],[x1,yTopStep,zFront],[x1,yTopStep,zStep],[x1,yTop,zStep],[x1,yTop,z0]],shade(rgb,0.90),ec,lw,bias+0.5);
+}
+function addBoxRotY(px,pz,lx,ly,lz,w,h,d,ang,rgb,a=1,ec='rgba(30,24,18,0.7)',lw=0.75,bias=0){
+  const ca=Math.cos(ang),sa=Math.sin(ang),rp=(u,v,w0)=>[px+u*ca+w0*sa,v,pz-u*sa+w0*ca];
+  const x0=lx,x1=lx+w,y0=ly,y1=ly+h,z0=lz,z1=lz+d;
+  addQuad(rp(x0,y0,z1),rp(x1,y0,z1),rp(x1,y1,z1),rp(x0,y1,z1),shade(rgb,1.00,a),ec,lw,bias);
+  addQuad(rp(x1,y0,z0),rp(x0,y0,z0),rp(x0,y1,z0),rp(x1,y1,z0),shade(rgb,0.76,a),ec,lw,bias);
+  addQuad(rp(x0,y0,z0),rp(x0,y0,z1),rp(x0,y1,z1),rp(x0,y1,z0),shade(rgb,0.85,a),ec,lw,bias);
+  addQuad(rp(x1,y0,z1),rp(x1,y0,z0),rp(x1,y1,z0),rp(x1,y1,z1),shade(rgb,0.92,a),ec,lw,bias);
+  addQuad(rp(x0,y1,z1),rp(x1,y1,z1),rp(x1,y1,z0),rp(x0,y1,z0),shade(rgb,1.12,a),ec,lw,bias);
+  addQuad(rp(x0,y0,z0),rp(x1,y0,z0),rp(x1,y0,z1),rp(x0,y0,z1),shade(rgb,0.66,a),ec,lw,bias);
+}
+function drawDim3D(a,b,off,text,color){
+  const pa=proj(...a),pb=proj(...b),da=proj(a[0]+off[0],a[1]+off[1],a[2]+off[2]),db=proj(b[0]+off[0],b[1]+off[1],b[2]+off[2]),tc=getThemeColors();
+  ctx.save(); ctx.strokeStyle='rgba(130,140,155,0.65)'; ctx.lineWidth=0.9;
+  ctx.beginPath(); ctx.moveTo(pa[0],pa[1]); ctx.lineTo(da[0],da[1]); ctx.moveTo(pb[0],pb[1]); ctx.lineTo(db[0],db[1]); ctx.stroke();
+  ctx.strokeStyle=color; ctx.lineWidth=1.25; ctx.beginPath(); ctx.moveTo(da[0],da[1]); ctx.lineTo(db[0],db[1]); ctx.stroke();
+  ctx.lineWidth=1.9; ctx.beginPath(); ctx.moveTo(da[0]-4,da[1]+4); ctx.lineTo(da[0]+4,da[1]-4); ctx.moveTo(db[0]-4,db[1]+4); ctx.lineTo(db[0]+4,db[1]-4); ctx.stroke();
+  const mx=(da[0]+db[0])*0.5, my=(da[1]+db[1])*0.5-10;
+  ctx.font='600 12px ui-monospace, SFMono-Regular, monospace'; const tw=ctx.measureText(text).width+8;
+  ctx.fillStyle=tc.pillBg; ctx.fillRect(mx-tw/2,my-8,tw,16);
+  ctx.fillStyle=color; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText(text,mx,my); ctx.restore();
+}
+function drawDoor(side,y0,h,ang,isWoodLattice){
+  const pivX=side==='right'?873:27,pivZ=398,lx=side==='right'?-421:0,a=side==='right'?ang:-ang;
+  const fr=isWoodLattice?40:20,col=isWoodLattice?[160,118,74]:[72,62,56],ec=isWoodLattice?'rgba(45,32,20,0.75)':'rgba(25,22,20,0.8)',bias=25;
+  addBoxRotY(pivX,pivZ,lx,y0,-22,421,fr,22,a,col,1,ec,0.75,bias);
+  addBoxRotY(pivX,pivZ,lx,y0+h-fr,-22,421,fr,22,a,col,1,ec,0.75,bias);
+  addBoxRotY(pivX,pivZ,lx,y0+fr,-22,fr,h-2*fr,22,a,col,1,ec,0.75,bias);
+  addBoxRotY(pivX,pivZ,lx+421-fr,y0+fr,-22,fr,h-2*fr,22,a,col,1,ec,0.75,bias);
+  addBoxRotY(pivX,pivZ,lx+fr,y0+fr,-14,421-2*fr,h-2*fr,5,a,[160,212,240],0.34,'rgba(110,165,205,0.6)',0.5,bias-4);
+  if(isWoodLattice){
+    for(let i=1;i<=3;i++) addBoxRotY(pivX,pivZ,lx+fr+(421-2*fr)*i/4-7,y0+fr,-21,14,h-2*fr,18,a,[160,118,74],1,ec,0.5,bias+2);
+    for(let j=1;j<=2;j++) addBoxRotY(pivX,pivZ,lx+fr,y0+fr+(h-2*fr)*j/3-7,-21,421-2*fr,14,18,a,[160,118,74],1,ec,0.5,bias+2);
+  } else {
+    const hx=side==='right'?lx+5:lx+421-17;
+    addBoxRotY(pivX,pivZ,hx,y0+900,0,12,280,22,a,[44,38,34],1,'rgba(15,12,10,0.8)',0.6,bias+8);
+  }
+}
+
+function draw(){
+  const dpr=window.devicePixelRatio||1, rect=cv.getBoundingClientRect(); W=rect.width; H=rect.height;
+  if(cv.width!==Math.round(W*dpr)||cv.height!==Math.round(H*dpr)){ cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr); }
+  ctx.setTransform(dpr,0,0,dpr,0,0); baseScale=Math.min(W/1600,H/3200); ctx.clearRect(0,0,W,H); polys=[];
+  const tc=getThemeColors(),ash=[202,160,112],ashD=[160,118,74],ashB=[184,142,96],rail=[138,96,56];
+  const slab=state.highlightRebate?[220,134,52]:ash,ledBg=state.showLed?[252,218,128]:[188,152,108];
+  const bot=[54,34,28],vase=[228,224,214],hinge=[42,168,92];
+
+  addQuad([-260,0,-40],[1320,0,-40],[1320,0,760],[-260,0,760],tc.floor,tc.floorEdge,0.8,-5000);
+  if(state.showWall){
+    addBox(-165,0,-45,1320,2715,45,[224,228,234],0.9,'rgba(148,163,184,0.6)',0.7,-2000);
+    addBox(-165,0,0,80,2715,420,[218,224,232],0.92,'rgba(148,163,184,0.7)',0.8,-1500);
+    addBox(-85,0,0,85,2715,400,[226,90,90],0.14,'rgba(198,30,30,0.45)',0.7,-1100);
+    addBox(-85,2435,0,85,280,240,[216,120,120],0.52,'rgba(198,30,30,0.8)',0.9,-900);
+  }
+  addBox(25,0,0,850,2698,9,ashB); addBox(0,2698,0,900,17,400,slab);
+  addBox(0,0,0,25,2698,400,ash); addBox(875,0,0,25,2698,400,ash);
+  addSlabL(25,850,9,378,400,0,60,40,ashD);
+  addBox(25,474,9,850,16,356,ash); addBox(25,905,9,850,16,356,ash); addBox(25,1876,9,850,16,356,ash);
+  addBox(25,2265,9,850,20,369,slab); addBox(25,2685,9,850,13,369,slab);
+  if(state.showLed) for(const ly of [470,901,1872,2261,2681]) addBox(30,ly,310,840,4,12,[255,210,75],1,null,0,2);
+  addBox(437.5,60,9,25,414,356,ash); addBox(437.5,490,9,25,415,356,ash); addBox(437.5,2285,9,25,400,356,ash);
+  for(const vx of [175,605]) for(const vy of [60,490]){ addBox(vx,vy,110,118,210,118,vase); addBox(vx+25,vy+210,135,68,75,68,vase); }
+
+  const xIn=25,zC=932,p=118;
+  addBox(xIn+115,zC-11,9,15,955,28,ashD); addBox(xIn+115,zC-11,281,15,955,28,ashD);
+  addBox(xIn+720,zC-11,9,15,955,28,ashD); addBox(xIn+720,zC-11,281,15,955,28,ashD);
+  addBox(xIn+130,zC+118,9,590,15,300,ash); addBox(xIn+130,zC+800,9,590,15,300,ash);
+  for(const ry0 of [zC-11,zC+815]){
+    addBox(xIn+130,ry0,9,42.5,129,300,ashD); addBox(xIn+677.5,ry0,9,42.5,129,300,ashD);
+    for(const sx of [287.5,417.5,547.5]){ addBox(xIn+sx,ry0,9,15,129,28,ashD); addBox(xIn+sx,ry0,281,15,129,28,ashD); }
+  }
+  for(let r=0;r<8;r++){
+    const ry=zC+r*p;
+    for(const bx0 of [0,735]){
+      const bx=xIn+bx0; addBox(bx,ry,37,25,13,244,rail); addBox(bx+90,ry,37,25,13,244,rail);
+      addBox(bx+13.5,ry+1,42,88,88,218,bot); addBox(bx+42.5,ry+30,260,30,30,68,bot);
+    }
+  }
+  for(const ry of [zC,zC+826]){
+    for(const bx0 of [172.5,302.5,432.5,562.5]){
+      const bx=xIn+bx0; addBox(bx,ry,37,25,13,244,rail); addBox(bx+90,ry,37,25,13,244,rail);
+      addBox(bx+13.5,ry+1,42,88,88,218,bot); addBox(bx+42.5,ry+30,260,30,30,68,bot);
+    }
+  }
+  const gx=xIn+150,gy=zC+133;
+  addBox(gx+30,gy+30,9,490,573,4,ledBg);
+  addBox(gx,gy,9,550,30,280,ash); addBox(gx,gy+603,9,550,30,280,ash);
+  addBox(gx,gy+30,9,30,573,280,ashD); addBox(gx+520,gy+30,9,30,573,280,ashD);
+  addBox(gx+70,gy+30,115,110,340,90,bot);
+  addBox(gx+225,gy+30,125,88,230,88,bot); addBox(gx+254,gy+260,154,30,100,30,bot);
+  addBox(gx+355,gy+30,125,90,210,90,bot); addBox(gx+385,gy+240,155,30,100,30,bot);
+
+  for(const hz of [140,560,840,1950,2200,2356,2618]){ addBox(858,hz-18,365,17,36,16,hinge); addBox(25,hz-18,365,17,36,16,hinge); }
+  drawDoor('left',40,2233,state.angLeft,false); drawDoor('left',2276,422,state.angLeft,true);
+  drawDoor('right',40,2233,state.angRight,false); drawDoor('right',2276,422,state.angRight,true);
+
+  polys.sort((a,b)=>a.d-b.d);
+  for(const p of polys){
+    ctx.beginPath(); ctx.moveTo(p.q[0][0],p.q[0][1]);
+    for(let i=1;i<p.q.length;i++) ctx.lineTo(p.q[i][0],p.q[i][1]);
+    ctx.closePath(); ctx.fillStyle=p.fill; ctx.fill();
+    if(p.stroke){ ctx.strokeStyle=p.stroke; ctx.lineWidth=p.lw; ctx.stroke(); }
+  }
+  if(state.showDims){
+    drawDim3D([0,2715,400],[900,2715,400],[0,150,0],'900 mm',tc.dimBlue);
+    drawDim3D([-85,2715,400],[0,2715,400],[0,90,0],'Chỉ trái 85',tc.dimRed);
+    drawDim3D([0,0,0],[0,0,400],[-45,-65,0],'Sâu 400 (sát sau 0)',tc.dimGreen);
+    drawDim3D([0,0,400],[0,2698,400],[-210,0,0],'Hồi 2698 (nóc 17)',tc.dimBlue);
+    drawDim3D([760,1050,320],[875,1050,320],[0,-40,0],'Cột 115',tc.dimRed);
+    drawDim3D([587.5,1758,320],[702.5,1758,320],[0,32,0],'Ô 115',tc.dimBlue);
+    drawDim3D([155,1050,329],[745,1050,329],[0,-62,0],'Che 590×15×300',tc.dimRed);
+    drawDim3D([875,945,301],[875,1050,301],[40,0,0],'Hở 105',tc.dimGreen);
+    drawDim3D([175,1065,289],[725,1065,289],[0,-30,0],'550 (sát hậu)',tc.dimGreen);
+    drawDim3D([725,1065,289],[725,1698,289],[35,0,0],'633 (trên 34)',tc.dimGreen);
+    drawDim3D([875,2273,400],[875,2276,400],[42,0,0],'Khe 3 (lùi 20)',tc.dimRed);
+    drawDim3D([875,1892,400],[875,2265,400],[80,0,0],'Ly 373',tc.dimGreen);
+  }
+}
+
+let dragging=false,lastX=0,lastY=0;
+cv.addEventListener('pointerdown',e=>{dragging=true;lastX=e.clientX;lastY=e.clientY;cv.setPointerCapture(e.pointerId);});
+cv.addEventListener('pointermove',e=>{if(!dragging)return;state.yaw+=(e.clientX-lastX)*0.008;state.pitch=Math.max(-0.6,Math.min(1.1,state.pitch+(e.clientY-lastY)*0.006));lastX=e.clientX;lastY=e.clientY;draw();});
+cv.addEventListener('pointerup',()=>dragging=false);
+cv.addEventListener('wheel',e=>{e.preventDefault();state.zoom=Math.max(0.55,Math.min(5.0,state.zoom*(e.deltaY>0?0.92:1.09)));draw();},{passive:false});
+const elR=document.getElementById('angRight'),elL=document.getElementById('angLeft');
+elR.addEventListener('input',()=>{state.angRight=+elR.value*Math.PI/180;document.getElementById('angRightVal').textContent=elR.value+'°';draw();});
+elL.addEventListener('input',()=>{state.angLeft=+elL.value*Math.PI/180;document.getElementById('angLeftVal').textContent=elL.value+'°';draw();});
+document.getElementById('chkDims').addEventListener('change',e=>{state.showDims=e.target.checked;draw();});
+document.getElementById('chkWall').addEventListener('change',e=>{state.showWall=e.target.checked;draw();});
+document.getElementById('chkLed').addEventListener('change',e=>{state.showLed=e.target.checked;draw();});
+document.getElementById('chkRebate').addEventListener('change',e=>{state.highlightRebate=e.target.checked;draw();});
+function setPreset(yaw,pitch,zoom,target,activeId){
+  state.yaw=yaw;state.pitch=pitch;state.zoom=zoom;state.target=target;
+  ['btnView34','btnViewOuter','btnViewInner','btnViewMid'].forEach(id=>{
+    document.getElementById(id).className=id===activeId?'px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--primary)] text-[var(--primary-foreground)] font-medium':'px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--secondary)]';
+  }); draw();
+}
+document.getElementById('btnView34').onclick=()=>setPreset(-0.46,0.16,1.0,[410,1357.5,200],'btnView34');
+document.getElementById('btnViewOuter').onclick=()=>setPreset(-0.40,0.12,2.8,[760,1280,260],'btnViewOuter');
+document.getElementById('btnViewInner').onclick=()=>setPreset(-0.22,0.10,2.6,[520,1380,260],'btnViewInner');
+document.getElementById('btnViewMid').onclick=()=>setPreset(-0.62,0.12,3.6,[650,2281,350],'btnViewMid');
+window.addEventListener('resize',draw); window.addEventListener('themechange',draw); draw();
+</script>
+</body>
+</html>
