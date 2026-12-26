@@ -2,15 +2,15 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
-  <title>Mô hình 3D Tủ Rượu V39 (900×2715×400 mm)</title>
+  <title>Mô hình 3D Tủ Rượu V40 (900×2715×400 mm)</title>
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-3 sm:p-4">
   <div class="max-w-6xl mx-auto space-y-3">
     <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[var(--border)]">
       <div>
-        <h1 class="text-base sm:text-lg font-semibold leading-tight">Mô hình 3D Tủ Rượu V39 — Nóc 17+13 • Đợt 1: 20 Lùi • Đố 15 • Ô 115 • Hộp 4 Tấm Dày 30</h1>
-        <p class="text-xs text-[var(--muted-foreground)]">Kéo chuột / vuốt để xoay 360° • Cuộn để phóng to • Cả 6 cột 115 mm (đỡ 25×13 bo R6.5, khe 65) • 8 tầng dọc (16 chai) + 2 hàng ngang (8 chai)</p>
+        <h1 class="text-base sm:text-lg font-semibold leading-tight">Mô hình 3D Tủ Rượu V40 — Nóc 17+13 • Đợt 1: 20 Lùi • Đố 15 • Ô 115 • Hộp 4 Tấm Dày 30</h1>
+        <p class="text-xs text-[var(--muted-foreground)]">Kéo chuột / vuốt để xoay 360° • Cuộn để phóng to • 2 cột dọc 115 (khe 65) • 2 hàng ngang 5×106 (khe 56) • 8 tầng dọc (16 chai) + 10 chai ngang = 26 chai</p>
       </div>
       <div class="flex flex-wrap items-center gap-1.5 text-xs">
         <button id="btnView34" class="px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--primary)] text-[var(--primary-foreground)] font-medium">Góc 3/4</button>
@@ -189,8 +189,7 @@ function draw(){
   addBox(xIn+720,zC-11,9,15,955,28,ashD); addBox(xIn+720,zC-11,281,15,955,28,ashD);
   addBox(xIn+130,zC+118,9,590,15,300,ash); addBox(xIn+130,zC+800,9,590,15,300,ash);
   for(const ry0 of [zC-11,zC+815]){
-    addBox(xIn+130,ry0,9,42.5,129,300,ashD); addBox(xIn+677.5,ry0,9,42.5,129,300,ashD);
-    for(const sx of [287.5,417.5,547.5]){ addBox(xIn+sx,ry0,9,15,129,28,ashD); addBox(xIn+sx,ry0,281,15,129,28,ashD); }
+    for(const sx of [236,357,478,599]){ addBox(xIn+sx,ry0,9,15,129,28,ashD); addBox(xIn+sx,ry0,281,15,129,28,ashD); }
   }
   for(let r=0;r<8;r++){
     const ry=zC+r*p;
@@ -200,9 +199,9 @@ function draw(){
     }
   }
   for(const ry of [zC,zC+826]){
-    for(const bx0 of [172.5,302.5,432.5,562.5]){
-      const bx=xIn+bx0; addBox(bx,ry,37,25,13,244,rail); addBox(bx+90,ry,37,25,13,244,rail);
-      addBox(bx+13.5,ry+1,42,88,88,218,bot); addBox(bx+42.5,ry+30,260,30,30,68,bot);
+    for(const bx0 of [130,251,372,493,614]){
+      const bx=xIn+bx0; addBox(bx,ry,37,25,13,244,rail); addBox(bx+81,ry,37,25,13,244,rail);
+      addBox(bx+9,ry+4,42,88,88,218,bot); addBox(bx+38,ry+33,260,30,30,68,bot);
     }
   }
   const gx=xIn+150,gy=zC+133;
@@ -230,7 +229,7 @@ function draw(){
     drawDim3D([0,0,0],[0,0,400],[-45,-65,0],'Sâu 400 (sát sau 0)',tc.dimGreen);
     drawDim3D([0,0,400],[0,2698,400],[-210,0,0],'Hồi 2698 (nóc 17)',tc.dimBlue);
     drawDim3D([760,1050,320],[875,1050,320],[0,-40,0],'Cột 115',tc.dimRed);
-    drawDim3D([587.5,1758,320],[702.5,1758,320],[0,32,0],'Ô 115',tc.dimBlue);
+    drawDim3D([639,1758,320],[745,1758,320],[0,32,0],'Ô 106 (×5)',tc.dimBlue);
     drawDim3D([155,1050,329],[745,1050,329],[0,-62,0],'Che 590×15×300',tc.dimRed);
     drawDim3D([875,945,301],[875,1050,301],[40,0,0],'Hở 105',tc.dimGreen);
     drawDim3D([175,1065,289],[725,1065,289],[0,-30,0],'550 (sát hậu)',tc.dimGreen);
