@@ -9,12 +9,12 @@
   <div class="max-w-6xl mx-auto space-y-3">
     <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[var(--border)]">
       <div>
-        <h1 class="text-base sm:text-lg font-semibold leading-tight">Mô hình 3D Tủ Rượu V40 — Nóc 17+13 • Đợt 1: 20 Lùi • Đố 15 • Ô 115 • Hộp 4 Tấm Dày 30</h1>
+        <h1 class="text-base sm:text-lg font-semibold leading-tight">Mô hình 3D Tủ Rượu V40 — Nóc 17+13 • Đợt 1: 20 Lùi • Đố 15 • Dọc 115 / Ngang 5×106 • Hộp 4 Tấm 30</h1>
         <p class="text-xs text-[var(--muted-foreground)]">Kéo chuột / vuốt để xoay 360° • Cuộn để phóng to • 2 cột dọc 115 (khe 65) • 2 hàng ngang 5×106 (khe 56) • 8 tầng dọc (16 chai) + 10 chai ngang = 26 chai</p>
       </div>
       <div class="flex flex-wrap items-center gap-1.5 text-xs">
         <button id="btnView34" class="px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--primary)] text-[var(--primary-foreground)] font-medium">Góc 3/4</button>
-        <button id="btnViewOuter" class="px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--secondary)]">Cột ngoài 135</button>
+        <button id="btnViewOuter" class="px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--secondary)]">Cột dọc 115</button>
         <button id="btnViewInner" class="px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--secondary)]">Hộp 4 tấm phẳng</button>
         <button id="btnViewMid" class="px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--secondary)]">Đợt 1 (20 lùi)</button>
       </div>
@@ -226,11 +226,11 @@ function draw(){
   if(state.showDims){
     drawDim3D([0,2715,400],[900,2715,400],[0,150,0],'900 mm',tc.dimBlue);
     drawDim3D([-85,2715,400],[0,2715,400],[0,90,0],'Chỉ trái 85',tc.dimRed);
-    drawDim3D([0,0,0],[0,0,400],[-45,-65,0],'Sâu 400 (sát sau 0)',tc.dimGreen);
+    drawDim3D([0,0,0],[0,0,400],[-110,12,0],'Sâu 400 (sát sau 0)',tc.dimGreen);
     drawDim3D([0,0,400],[0,2698,400],[-210,0,0],'Hồi 2698 (nóc 17)',tc.dimBlue);
     drawDim3D([760,1050,320],[875,1050,320],[0,-40,0],'Cột 115',tc.dimRed);
     drawDim3D([639,1758,320],[745,1758,320],[0,32,0],'Ô 106 (×5)',tc.dimBlue);
-    drawDim3D([155,1050,329],[745,1050,329],[0,-62,0],'Che 590×15×300',tc.dimRed);
+    drawDim3D([155,1050,329],[745,1050,329],[0,-115,0],'Che 590×15×300',tc.dimRed);
     drawDim3D([875,945,301],[875,1050,301],[40,0,0],'Hở 105',tc.dimGreen);
     drawDim3D([175,1065,289],[725,1065,289],[0,-30,0],'550 (sát hậu)',tc.dimGreen);
     drawDim3D([725,1065,289],[725,1698,289],[35,0,0],'633 (trên 34)',tc.dimGreen);
